@@ -20,6 +20,7 @@ import { t } from '../i18n/i18n'
 import r2Service from './r2-service';
 import domainUtils from '../utils/domain-uitls';
 import account from "../entity/account";
+import filter from "../security/filter";
 
 const emailService = {
 
@@ -245,6 +246,8 @@ const emailService = {
 			}
 
 		}
+
+		await filter(c, params, imageDataList, userId, name);
 
 		let resendResult = null;
 
